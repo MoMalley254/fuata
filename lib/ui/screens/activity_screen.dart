@@ -10,6 +10,7 @@ import '../../routing/routes.dart';
 import '../../widgets/activity/activity_search_bar.dart';
 import '../../widgets/activity/empty_activity.dart';
 import '../../widgets/activity/grouped_list.dart';
+import '../../widgets/activity/period_strip.dart';
 import '../../widgets/sheets/activity_filter_sheet.dart';
 import '../providers/app_providers.dart';
 import '../theme/app_colors.dart';
@@ -156,6 +157,12 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
 
                 return Column(
                   children: [
+                    // #160: start, after and spent for the selected period.
+                    // Hidden while there is nothing to summarise yet.
+                    if (confirmed.isNotEmpty)
+                      PeriodStrip(
+                        onMore: () => context.push(Routes.periodDetailsPath),
+                      ),
                     ActivitySearchBar(
                       controller: _searchController,
                       activeFilterCount: _filters.activeFilterCount,
