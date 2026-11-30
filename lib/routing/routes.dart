@@ -12,6 +12,7 @@ class Routes {
   static const unit = 'unit';
   static const inbox = 'inbox';
   static const summary = 'summary';
+  static const periodDetails = 'periodDetails';
   static const manageRules = 'manageRules';
   static const ruleBuilderNew = 'ruleBuilderNew';
   static const ruleBuilderEdit = 'ruleBuilderEdit';
@@ -49,6 +50,7 @@ class Routes {
   static const unitPath = '/unit/:id';
   static const inboxPath = '/inbox';
   static const summaryPath = '/summary';
+  static const periodDetailsPath = '/period-details';
   static const ruleBuilderNewPath = '/rules/new';
   static const ruleBuilderEditPath = '/rules/edit';
   static const manageRulesPath = '/unit/:id/rules';
