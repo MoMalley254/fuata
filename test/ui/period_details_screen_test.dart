@@ -161,4 +161,17 @@ void main() {
     expect(find.text('2 days picked'), findsOneWidget);
     expect(find.textContaining('days in between'), findsOneWidget);
   });
+
+  testWidgets('has a calendar button that opens the day picker', (
+      tester,
+      ) async {
+    await _pump(tester, hidden: false, selection: PeriodSelection.day(_mon));
+
+    await tester.tap(find.byTooltip('Pick days'));
+    await tester.pumpAndSettle();
+
+    // The sheet's own title; the screen's header is not "Pick days".
+    expect(find.text('Pick days'), findsOneWidget);
+    expect(find.text('Clear'), findsOneWidget);
+  });
 }
