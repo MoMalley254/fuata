@@ -43,4 +43,18 @@ void main() {
         .addDay(DateTime(2026, 11, 5));
     expect(periodLabel(gappy), '2 days picked');
   });
+
+  group('spanLabel', () {
+    test('a one-day span is the day itself', () {
+      expect(
+        spanLabel(DateSpan(DateTime(2026, 11, 2), DateTime(2026, 11, 3))),
+        'Mon, 2 Nov',
+      );
+    });
+
+    test('matches periodLabel for a single run', () {
+      final week = DateSpan.week(DateTime(2026, 11, 4));
+      expect(spanLabel(week), periodLabel(PeriodSelection.span(week)));
+    });
+  });
 }

@@ -12,6 +12,7 @@ import '../../widgets/activity/empty_activity.dart';
 import '../../widgets/activity/grouped_list.dart';
 import '../../widgets/activity/period_strip.dart';
 import '../../widgets/sheets/activity_filter_sheet.dart';
+import '../../widgets/sheets/period_picker_sheet.dart';
 import '../providers/app_providers.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
@@ -56,6 +57,12 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
       appBar: AppBar(
         title: const Text('Activity'),
         actions: [
+          // #162: pick the days the period strip and Period details use.
+          IconButton(
+            tooltip: 'Pick days',
+            icon: const Icon(Icons.calendar_month_rounded),
+            onPressed: () => pickPeriodDays(context, ref),
+          ),
           IconButton(
             tooltip: 'Summaries',
             icon: const Icon(Icons.insights_rounded),
@@ -100,7 +107,7 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
       body: SafeArea(
         child: unitsAsync.when(
           loading: () =>
-          const Center(child: CircularProgressIndicator.adaptive()),
+              const Center(child: CircularProgressIndicator.adaptive()),
           error: (e, st) => ProviderErrorCard(
             headline: "Couldn't load your activity right now",
             error: e,
@@ -116,7 +123,7 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
 
             return txAsync.when(
               loading: () =>
-              const Center(child: CircularProgressIndicator.adaptive()),
+                  const Center(child: CircularProgressIndicator.adaptive()),
               error: (e, st) => ProviderErrorCard(
                 headline: "Could not load your activity right now",
                 error: e,
@@ -126,8 +133,9 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
                 // Pending (unconfirmed) captures live in the review inbox
                 // (#21/#22), not built yet, so Activity only shows
                 // confirmed transactions for now.
-                final confirmed =
-                transactions.where((t) => t.isConfirmed).toList();
+                final confirmed = transactions
+                    .where((t) => t.isConfirmed)
+                    .toList();
                 final filtered = _filters.apply(confirmed, ctx)
                   ..sort((a, b) => b.occurredAt.compareTo(a.occurredAt));
 

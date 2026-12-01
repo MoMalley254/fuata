@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:fuata/ui/providers/period_providers.dart';
 
 import '../../domain/logic/period_label.dart';
 import '../../domain/logic/summary.dart';
@@ -8,16 +7,17 @@ import '../../domain/models/period_selection.dart';
 import '../../domain/models/unit.dart';
 import '../../widgets/activity/grouped_list.dart';
 import '../../widgets/provider_error_card.dart';
+import '../../widgets/sheets/period_picker_sheet.dart';
 import '../../widgets/summary/category_split_card.dart';
 import '../../widgets/summary/ranked_list_card.dart';
 import '../../widgets/summary/spent_got_card.dart';
 import '../../widgets/summary/summary_card.dart';
 import '../../widgets/summary/unit_split_card.dart';
 import '../providers/app_providers.dart';
+import '../providers/period_providers.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_typography.dart';
-import 'placeholder_tab_screen.dart';
 
 /// Issue #161: everything about the selected period and nothing outside
 /// it: your money at the start and after, spent and got, where it went and
@@ -34,7 +34,17 @@ class PeriodDetailsScreen extends ConsumerWidget {
     final statsAsync = ref.watch(periodStatsProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Period details')),
+      appBar: AppBar(
+        title: const Text('Period details'),
+        actions: [
+          // #162: change the days from here too; the screen follows.
+          IconButton(
+            tooltip: 'Pick days',
+            icon: const Icon(Icons.calendar_month_rounded),
+            onPressed: () => pickPeriodDays(context, ref),
+          ),
+        ],
+      ),
       body: SafeArea(
         child: statsAsync.when(
           loading: () => const Center(
@@ -54,8 +64,8 @@ class PeriodDetailsScreen extends ConsumerWidget {
             ],
           ),
           data: (data) => _Body(data: data),
-        )
-      )
+        ),
+      ),
     );
   }
 }
@@ -177,7 +187,7 @@ class _Body extends ConsumerWidget {
           // GroupedList brings its own horizontal padding and day headers,
           // so it goes in unpadded. It only ever sees this period's rows.
           GroupedList(transactions: s.transactions, unitById: unitById),
-        ]
+        ],
       ],
     );
   }
@@ -274,5 +284,3 @@ class _MoneyCard extends StatelessWidget {
     );
   }
 }
-
-
