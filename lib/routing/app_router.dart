@@ -14,6 +14,7 @@ import '../ui/screens/activity_screen.dart';
 import '../ui/screens/archived_units_screen.dart';
 import '../ui/screens/auto_catch_screen.dart';
 import '../ui/screens/banner_setup_screen.dart';
+import '../ui/screens/compare_screen.dart';
 import '../ui/screens/data_backup_screen.dart';
 import '../ui/screens/home_screen.dart';
 import '../ui/screens/keep_alive_guide_screen.dart';
@@ -241,6 +242,12 @@ final routerProvider = Provider<GoRouter>((ref) {
           name: Routes.periodDetails,
           parentNavigatorKey: rootNavigatorKey,
           builder: (_, _) => const PeriodDetailsScreen(),
+        ),
+        GoRoute(
+          path: Routes.comparePath,
+          name: Routes.compare,
+          parentNavigatorKey: rootNavigatorKey,
+          builder: (_, _) => const CompareScreen(),
         ),
         GoRoute(
           path: Routes.ruleBuilderNewPath,
