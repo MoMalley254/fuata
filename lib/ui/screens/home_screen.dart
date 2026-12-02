@@ -189,6 +189,16 @@ class HomeContent extends StatelessWidget {
             ),
           ),
         ],
+        // Issue #164: a way into Compare from Home.
+        const SizedBox(height: AppSpacing.sm),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton.icon(
+            onPressed: () => context.push(Routes.comparePath),
+            icon: const Icon(Icons.compare_arrows_rounded),
+            label: const Text('Compare'),
+          ),
+        ),
         // Issue #112: one "See my summaries" on Home, never two. With Lately
         // on it lives in that section's header; this one is only the way in
         // when Lately is off.

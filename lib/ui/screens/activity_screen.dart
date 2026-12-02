@@ -6,14 +6,15 @@ import 'package:fuata/widgets/provider_error_card.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../domain/logic/activity_filters.dart';
+import '../../routing/period_navigation.dart';
 import '../../routing/routes.dart';
 import '../../widgets/activity/activity_search_bar.dart';
 import '../../widgets/activity/empty_activity.dart';
 import '../../widgets/activity/grouped_list.dart';
 import '../../widgets/activity/period_strip.dart';
 import '../../widgets/sheets/activity_filter_sheet.dart';
-import '../../widgets/sheets/period_picker_sheet.dart';
 import '../providers/app_providers.dart';
+import '../providers/period_providers.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_typography.dart';
@@ -57,11 +58,11 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
       appBar: AppBar(
         title: const Text('Activity'),
         actions: [
-          // #162: pick the days the period strip and Period details use.
+          // #164: compare periods, categories or units.
           IconButton(
-            tooltip: 'Pick days',
-            icon: const Icon(Icons.calendar_month_rounded),
-            onPressed: () => pickPeriodDays(context, ref),
+            tooltip: 'Compare',
+            icon: const Icon(Icons.compare_arrows_rounded),
+            onPressed: () => openCompare(context, ref),
           ),
           IconButton(
             tooltip: 'Summaries',
@@ -139,6 +140,10 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
                 final filtered = _filters.apply(confirmed, ctx)
                   ..sort((a, b) => b.occurredAt.compareTo(a.occurredAt));
 
+                final noFilters =
+                    _filters.activeFilterCount == 0 &&
+                    _searchController.text.trim().isEmpty;
+
                 Widget body;
                 if (confirmed.isEmpty) {
                   body = const EmptyActivity();
@@ -159,6 +164,12 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
                     child: GroupedList(
                       transactions: filtered,
                       unitById: unitById,
+                      // #164: every day gets a strip before its rows. Not
+                      // while searching or filtering: a day's strip counts
+                      // the whole day, so it would not match the rows.
+                      dayStripBuilder: noFilters
+                          ? (_, day) => DayStrip(day: day)
+                          : null,
                     ),
                   );
                 }
@@ -169,7 +180,12 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
                     // Hidden while there is nothing to summarise yet.
                     if (confirmed.isNotEmpty)
                       PeriodStrip(
-                        onMore: () => context.push(Routes.periodDetailsPath),
+                        onMore: () => openPeriodDetails(context, ref),
+                        onCompare: () => openCompare(
+                          context,
+                          ref,
+                          start: ref.read(periodSelectionProvider),
+                        ),
                       ),
                     ActivitySearchBar(
                       controller: _searchController,

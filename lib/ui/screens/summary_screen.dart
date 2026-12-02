@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fuata/widgets/provider_error_card.dart';
 
+import '../../domain/logic/period_entry.dart';
 import '../../domain/logic/summary.dart';
 import '../../domain/models/unit.dart';
+import '../../routing/period_navigation.dart';
 import '../../widgets/app_chips.dart';
 import '../../widgets/summary/category_split_card.dart';
 import '../../widgets/summary/more_numbers.dart';
@@ -39,7 +41,30 @@ class _SummaryScreenState extends ConsumerState<SummaryScreen> {
     final hidden = ref.watch(currentSettingsProvider).amountsHidden;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Summary')),
+      appBar: AppBar(
+        title: const Text('Summary'),
+        actions: [
+          // #164: the same days as the view on screen, in more depth.
+          IconButton(
+            tooltip: 'Period details',
+            icon: const Icon(Icons.date_range_rounded),
+            onPressed: () => openPeriodDetails(
+              context,
+              ref,
+              days: selectionForSummary(_period, DateTime.now()),
+            ),
+          ),
+          IconButton(
+            tooltip: 'Compare',
+            icon: const Icon(Icons.compare_arrows_rounded),
+            onPressed: () => openCompare(
+              context,
+              ref,
+              start: selectionForSummary(_period, DateTime.now()),
+            ),
+          ),
+        ],
+      ),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(
