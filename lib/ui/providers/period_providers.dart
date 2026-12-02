@@ -28,13 +28,19 @@ class PeriodStatsData {
   const PeriodStatsData({required this.stats, required this.currencyCode});
 }
 
+/// [PeriodStatsData] for any selection, not just the picked one (#164: a
+/// strip for every day in the Activity list).
+///
 /// Same currency rule as [summaryProvider]: the first unit's currency is
 /// the one shown, and money on a unit in a *known* different currency is
 /// left out rather than added in as if it were the same money.
-final periodStatsProvider = Provider<AsyncValue<PeriodStatsData>>((ref) {
+final periodStatsForProvider =
+    Provider.family<AsyncValue<PeriodStatsData>, PeriodSelection>((
+      ref,
+      selection,
+    ) {
   // The week rolls over at midnight even when no transaction changes.
   ref.watch(midnightTickProvider);
-  final selection = ref.watch(periodSelectionProvider);
   final unitsAsync = ref.watch(unitsProvider);
   final txAsync = ref.watch(transactionsProvider);
 
@@ -61,3 +67,8 @@ final periodStatsProvider = Provider<AsyncValue<PeriodStatsData>>((ref) {
     PeriodStatsData(stats: stats, currencyCode: currency),
   );
 });
+
+/// [PeriodStatsData] for the days the person has picked.
+final periodStatsProvider = Provider<AsyncValue<PeriodStatsData>>(
+  (ref) => ref.watch(periodStatsForProvider(ref.watch(periodSelectionProvider))),
+);
