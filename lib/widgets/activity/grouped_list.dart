@@ -29,7 +29,17 @@ Future<void> showTransactionDetail(
 class GroupedList extends StatelessWidget {
   final List<MoneyTransaction> transactions;
   final Map<String, MoneyUnit> unitById;
-  const GroupedList({super.key, required this.transactions, required this.unitById});
+
+  /// Issue #164: drawn under each day's header, before its transactions
+  /// (Activity puts a period strip here). Null for no strip.
+  final Widget Function(BuildContext context, DateTime day)? dayStripBuilder;
+
+  const GroupedList({
+    super.key,
+    required this.transactions,
+    required this.unitById,
+    this.dayStripBuilder,
+  });
 
   String _dayHeader(DateTime day) {
     final now = DateTime.now();
@@ -91,6 +101,10 @@ class GroupedList extends StatelessWidget {
                   ],
                 ),
               ),
+              if (dayStripBuilder != null) ...[
+                dayStripBuilder!(context, day),
+                const SizedBox(height: AppSpacing.sm),
+              ],
               ...dayTx.map((t) {
                 final unit = unitById[t.unitId];
                 return TransactionRow(
