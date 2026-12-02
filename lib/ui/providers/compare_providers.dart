@@ -42,6 +42,16 @@ class CompareNotifier extends Notifier<CompareState> {
     );
   }
 
+  /// Issue #164: open Compare on [days] against the stretch just before
+  /// them (a day strip, the period strip, a Summary view).
+  void start(PeriodSelection days) {
+    state = CompareState(
+      mode: CompareMode.period,
+      left: CompareSide(selection: previousStretch(days)),
+      right: CompareSide(selection: days),
+    );
+  }
+
   /// Switching mode clears the picked categories/units (a category id
   /// means nothing as a unit). Days are kept sensible: leaving "periods",
   /// both sides share the left side's days so only the thing differs;
