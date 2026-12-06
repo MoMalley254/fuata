@@ -1,10 +1,18 @@
-# Issue status (generated 2026-11-20T08:06Z)
+# Issue status (generated 2026-12-03T08:21Z)
 
 Source of truth: GitHub. Regenerate with `scripts/refresh-issue-status.sh`.
 
 | # | State | Milestone | Title |
 |---|---|---|---|
-| #153 | OPEN | — | Add a paste action to the home-screen widget |
+| #165 | OPEN | — | test: period selection, balance-at and compare |
+| #164 | CLOSED | — | feat(nav): entry points for Period details and Compare |
+| #163 | CLOSED | — | feat(insight): Compare screen |
+| #162 | CLOSED | — | feat(ui): calendar picker to add or remove periods |
+| #161 | CLOSED | — | feat(ui): Period details screen |
+| #160 | CLOSED | — | feat(ui): Activity period strip (start, after, spent, more) |
+| #159 | CLOSED | — | feat(ledger): period selection model and balance-at-time |
+| #157 | CLOSED | — | Activity: add search bar with filters |
+| #153 | CLOSED | — | Add a paste action to the home-screen widget |
 | #152 | CLOSED | — | Let people add a category and a note from the notification |
 | #151 | CLOSED | — | Make capture notification actions dismiss it and capture/discard message |
 | #140 | CLOSED | v0.1 MVP | docs: publish app description and privacy policy site on GitHub Pages |
@@ -47,7 +55,7 @@ Source of truth: GitHub. Regenerate with `scripts/refresh-issue-status.sh`.
 | #39 | CLOSED | v1.1 Backlog | feat: Open-source licence review and contribution guide |
 | #38 | OPEN | v1.1 Backlog | feat: iOS manual/share-sheet edition |
 | #37 | CLOSED | v1.1 Backlog | feat: Opt-in redacted diagnostics copy button |
-| #36 | OPEN | v1.1 Backlog | feat: Listener-inactive detection and manufacturer keep-alive guides |
+| #36 | CLOSED | v1.1 Backlog | feat: Listener-inactive detection and manufacturer keep-alive guides |
 | #35 | CLOSED | v1.1 Backlog | feat: Scheduled encrypted export to a user-chosen folder |
 | #34 | CLOSED | v1.1 Backlog | feat: Template packs: export/import/share by file or QR, bundled presets |
 | #33 | OPEN | v1.1 Backlog | feat: Recurring bills and expected income |
